@@ -1,0 +1,736 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="hyv-type" content="website">
+<meta name="hyv-layout" content="full">
+<meta name="hyv-look" content="own">
+<meta name="color-scheme" content="light dark">
+<title>مذاكرة الإنجليزي مع الأستاذ أحمد عبدالجليل</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Source+Serif+4:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+/* Concept: an exercise book with pale ruled paper and blue ink for the answers; red only where an answer is wrong. */
+:root {
+  --bg: #f2f5f9; --surface: #ffffff; --ink: #17202e; --muted: #56627a; --line: #d5dde9;
+  --accent: #1f5fae; --accent-ink: #ffffff; --accent-soft: #e6eefa;
+  --good: #17703f; --good-soft: #e3f3ea; --bad: #b1261b; --bad-soft: #fbe8e6;
+  --font-ui: "Cairo", "Segoe UI", Tahoma, Arial, sans-serif;
+  --font-en: "Source Serif 4", Georgia, "Times New Roman", serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-hyv-theme="light"]) {
+    --bg: #0e1520; --surface: #162132; --ink: #e7edf6; --muted: #9aa8bd; --line: #2b3a50;
+    --accent: #7fb0ff; --accent-ink: #0e1520; --accent-soft: #1c2f4d;
+    --good: #6fd39a; --good-soft: #15331f; --bad: #ff9a8f; --bad-soft: #3b1d1b;
+  }
+}
+:root[data-hyv-theme="dark"] {
+  --bg: #0e1520; --surface: #162132; --ink: #e7edf6; --muted: #9aa8bd; --line: #2b3a50;
+  --accent: #7fb0ff; --accent-ink: #0e1520; --accent-soft: #1c2f4d;
+  --good: #6fd39a; --good-soft: #15331f; --bad: #ff9a8f; --bad-soft: #3b1d1b;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { font-size: clamp(16px, calc(15px + .2vw), 18px); -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; background: var(--bg); color: var(--ink);
+  font-family: var(--font-ui); font-size: 1rem; line-height: 1.75;
+  overflow-wrap: break-word; min-height: 100%;
+}
+h1, h2, h3, p { margin-top: 0; }
+h1, h2 { text-wrap: balance; }
+button { font: inherit; color: inherit; cursor: pointer; }
+button:focus-visible, summary:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.wrap { width: min(100% - 32px, 920px); margin-inline: auto; }
+.muted { color: var(--muted); }
+.scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+
+/* Top bar */
+.top { background: var(--surface); border-bottom: 1px solid var(--line); }
+.top .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem 1rem; padding: .6rem 0; }
+.brand { background: none; border: 0; padding: .3rem 0; font-weight: 800; font-size: 1rem; text-align: start; min-height: 44px; display: inline-flex; align-items: center; }
+.nav { display: flex; flex-wrap: wrap; gap: .4rem; }
+.nav button {
+  min-height: 44px; padding: .4rem .95rem; border-radius: 999px; border: 1px solid var(--line);
+  background: var(--surface); font-weight: 700;
+}
+.nav button[aria-current="page"] { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+
+/* Hero: the one hot element */
+.hero { background: var(--accent); color: var(--accent-ink); padding: 2.5rem 0 2.75rem; }
+.eyebrow { font-size: .875rem; letter-spacing: .08em; text-transform: uppercase; font-weight: 700; margin: 0 0 .5rem; opacity: .9; }
+.hero h1 { font-size: 1.75rem; line-height: 1.35; font-weight: 800; margin-bottom: .85rem; }
+.hero p { margin: 0; max-width: 40rem; font-size: 1.125rem; }
+@media (min-width: 640px) { .hero h1 { font-size: 2.75rem; } }
+
+main { padding-bottom: 2.5rem; }
+.block { padding: 2rem 0; }
+.block + .block { border-top: 1px solid var(--line); }
+h2 { font-size: 1.25rem; font-weight: 800; margin: 0 0 .5rem; line-height: 1.4; }
+.block > .muted, .block > p { max-width: 42rem; }
+
+/* Steps */
+.steps { list-style: none; margin: 1rem 0 0; padding: 0; display: grid; gap: .6rem; }
+.steps li { display: grid; grid-template-columns: 2.25rem 1fr; gap: .75rem; align-items: start; }
+.steps .n {
+  width: 2.25rem; height: 2.25rem; border-radius: 50%; background: var(--accent-soft); color: var(--accent);
+  display: grid; place-items: center; font-weight: 800; font-variant-numeric: tabular-nums;
+}
+
+/* Lesson rows and paper rows */
+.list { display: grid; gap: .6rem; margin-top: 1rem; }
+.row {
+  display: grid; grid-template-columns: auto 1fr; gap: .9rem; align-items: start; width: 100%; text-align: start;
+  background: var(--surface); color: var(--ink); border: 1px solid var(--line); border-radius: 12px;
+  padding: 1rem 1.1rem; min-height: 44px;
+}
+.row:hover { border-color: var(--accent); }
+.row .num {
+  width: 2.25rem; height: 2.25rem; border-radius: 50%; background: var(--accent-soft); color: var(--accent);
+  display: grid; place-items: center; font-weight: 800; font-variant-numeric: tabular-nums;
+}
+.row .tag { display: inline-block; font-size: .875rem; font-weight: 700; color: var(--accent); background: var(--accent-soft); border-radius: 999px; padding: 0 .6rem; }
+.row .rh { display: block; font-weight: 800; font-size: 1.0625rem; margin-top: .25rem; line-height: 1.4; }
+.row .rs { display: block; font-family: var(--font-en); font-style: italic; color: var(--muted); }
+.row .rb { display: block; color: var(--muted); margin-top: .1rem; }
+.note {
+  margin-top: 1.5rem; background: var(--accent-soft); border-radius: 12px; padding: 1rem 1.1rem; max-width: 42rem;
+}
+.note strong { color: var(--accent); }
+
+/* Lesson page */
+.back { background: none; border: 0; color: var(--accent); font-weight: 700; padding: .5rem 0; min-height: 44px; font-size: 1rem; }
+.pagehead { padding: .5rem 0 1rem; }
+.pagehead h1 { font-size: 1.75rem; line-height: 1.3; font-weight: 800; margin: 0; }
+.pagehead .rs { display: block; font-family: var(--font-en); font-style: italic; color: var(--muted); font-size: 1.125rem; margin-top: .2rem; }
+@media (min-width: 640px) { .pagehead h1 { font-size: 2.75rem; } }
+.tabs { display: flex; border-bottom: 1px solid var(--line); margin: 1rem 0 1.5rem; }
+.tabs button {
+  flex: 1 1 0; min-height: 48px; background: none; border: 0; border-bottom: 3px solid transparent;
+  color: var(--muted); font-weight: 700; font-size: 1rem; padding: .4rem .25rem; margin-bottom: -1px;
+}
+.tabs button[aria-selected="true"] { color: var(--accent); border-bottom-color: var(--accent); }
+.nextrow { margin-top: 2rem; padding-top: 1.25rem; border-top: 1px solid var(--line); }
+
+/* English lesson content */
+.en { font-family: var(--font-en); direction: ltr; text-align: left; font-size: 1.0625rem; line-height: 1.75; }
+.en h3 { font-family: var(--font-en); font-size: 1.3rem; font-weight: 700; line-height: 1.3; margin: 1.9rem 0 .55rem; }
+.en > h3:first-child { margin-top: 0; }
+.en p, .en li { max-width: 68ch; }
+.en ul, .en ol { padding-inline-start: 1.4rem; margin: .4rem 0 .9rem; }
+.en li + li { margin-top: .2rem; }
+.en table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 1rem; }
+.en th, .en td { border: 1px solid var(--line); padding: .5rem .7rem; vertical-align: top; text-align: left; }
+.en th { background: var(--accent-soft); }
+.passage {
+  background: var(--accent-soft); border-inline-start: 4px solid var(--accent); border-radius: 0 10px 10px 0;
+  padding: 1rem 1.2rem; margin: 1rem 0; max-width: 68ch;
+}
+.letter { border: 1px solid var(--line); border-radius: 10px; padding: 1rem 1.2rem; background: var(--surface); margin: 1rem 0; max-width: 68ch; }
+
+/* Practice items */
+.qs { list-style: none; margin: 0; padding: 0; }
+.qs > li { padding: 1.1rem 0; border-bottom: 1px solid var(--line); }
+.qs > li:first-child { padding-top: 0; }
+.qtext { font-family: var(--font-en); direction: ltr; text-align: left; font-size: 1.0625rem; margin: 0; font-weight: 600; line-height: 1.6; }
+.choices { list-style: none; padding: 0; margin: .5rem 0 0; display: flex; flex-wrap: wrap; gap: .3rem 1.1rem; font-family: var(--font-en); direction: ltr; }
+.reveal { margin-top: .4rem; }
+.reveal summary {
+  display: inline-flex; align-items: center; min-height: 44px; color: var(--accent); font-weight: 700; cursor: pointer; list-style: none;
+}
+.reveal summary::-webkit-details-marker { display: none; }
+.reveal[open] .s-open, .reveal:not([open]) .s-close { display: none; }
+.ans {
+  margin: .3rem 0 0; padding: .6rem .9rem; background: var(--good-soft); color: var(--ink);
+  border-inline-start: 4px solid var(--good); border-radius: 0 8px 8px 0; font-family: var(--font-en);
+  direction: ltr; text-align: left; font-size: 1.0625rem; max-width: 68ch;
+}
+
+/* Quiz */
+.quiz { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 1.25rem; max-width: 46rem; }
+.progress { height: 6px; background: var(--line); border-radius: 99px; overflow: hidden; margin: .5rem 0 1rem; }
+.progress span { display: block; height: 100%; background: var(--accent); }
+.q { font-family: var(--font-en); direction: ltr; text-align: left; font-size: 1.25rem; line-height: 1.5; margin: .25rem 0 1rem; font-weight: 600; }
+.opts { display: grid; gap: .6rem; }
+.opt {
+  display: flex; gap: .75rem; align-items: center; text-align: left; direction: ltr; width: 100%; min-height: 48px;
+  padding: .6rem .9rem; background: var(--bg); border: 1.5px solid var(--line); border-radius: 10px; color: var(--ink);
+  font-family: var(--font-en); font-size: 1.0625rem; line-height: 1.4;
+}
+.opt:hover:not(:disabled) { border-color: var(--accent); }
+.opt:disabled { cursor: default; }
+.opt .l {
+  flex: none; width: 1.8rem; height: 1.8rem; border-radius: 50%; border: 1px solid var(--line);
+  display: grid; place-items: center; font-family: var(--font-ui); font-weight: 700; font-size: .875rem;
+}
+.opt.right { border-color: var(--good); background: var(--good-soft); }
+.opt.wrong { border-color: var(--bad); background: var(--bad-soft); }
+.fb { margin-top: 1rem; padding: .85rem 1rem; border-radius: 10px; }
+.fb.good { background: var(--good-soft); color: var(--good); }
+.fb.bad { background: var(--bad-soft); color: var(--bad); }
+.fb .why { color: var(--ink); margin: .3rem 0 0; }
+.fb .en { font-size: 1rem; }
+.actions { margin-top: 1rem; display: flex; flex-wrap: wrap; gap: .6rem; }
+.btn {
+  min-height: 48px; padding: .6rem 1.2rem; border-radius: 10px; border: 1.5px solid var(--accent);
+  background: var(--accent); color: var(--accent-ink); font-weight: 700; font-size: 1rem;
+}
+.btn.ghost { background: transparent; color: var(--accent); }
+.result { text-align: center; }
+.score { font-size: 2.75rem; font-weight: 800; color: var(--accent); margin: .2rem 0; line-height: 1.2; font-variant-numeric: tabular-nums; }
+.score .of { font-size: 1.25rem; color: var(--muted); font-weight: 700; }
+.result p.msg { max-width: 30rem; margin: 0 auto 1rem; }
+.result .actions { justify-content: center; }
+
+footer { border-top: 1px solid var(--line); padding: 1.25rem 0 2rem; color: var(--muted); font-size: .875rem; }
+footer p { margin: 0; }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <button class="brand" data-act="home">مذاكرة الإنجليزي</button>
+    <nav class="nav" aria-label="القائمة">
+      <button data-act="home" id="nav-home">الرئيسية</button>
+      <button data-act="exams" id="nav-exams">نماذج الامتحانات</button>
+    </nav>
+  </div>
+</header>
+
+<div id="app"></div>
+
+<footer>
+  <div class="wrap">
+    <p>الموقع ده للمذاكرة والتدريب. كل المحتوى أمثلة تدريبية، ومش امتحانات رسمية.</p>
+  </div>
+</footer>
+
+<script>
+var LESSONS = [
+  {
+    tag: 'قواعد',
+    ar: 'المضارع البسيط والمضارع المستمر',
+    en: 'Present Simple vs Present Continuous',
+    blurb: 'امتى نقول I work وامتى نقول I am working.',
+    body: `
+<h3>Present Simple</h3>
+<p>Use the present simple for habits and routines, and for facts that are always true.</p>
+<ul>
+<li>I drink tea every morning.</li>
+<li>She works at a hospital.</li>
+<li>The sun rises in the east.</li>
+</ul>
+<p><strong>Form:</strong> I, you, we, they + base verb (work). He, she, it + verb with -s or -es (works, watches).</p>
+<p><strong>Negative:</strong> I don't (do not) work on Fridays. He doesn't (does not) work on Fridays.</p>
+<p><strong>Question:</strong> Do you play football? Does she live here?</p>
+<p><strong>Signal words:</strong> always, usually, often, sometimes, never, every day, on Mondays.</p>
+
+<h3>Present Continuous</h3>
+<p>Use the present continuous for actions happening now or around now, and for plans that are already arranged for the near future.</p>
+<ul>
+<li>I am reading a book right now.</li>
+<li>Look! It is raining.</li>
+<li>We are meeting the manager tomorrow at 10.</li>
+</ul>
+<p><strong>Form:</strong> am / is / are + verb-ing (reading, going, making).</p>
+<p><strong>Negative:</strong> I am not, she isn't, they aren't + verb-ing.</p>
+<p><strong>Question:</strong> Are they watching TV? What is he doing?</p>
+<p><strong>Signal words:</strong> now, right now, at the moment, Look!, Listen!</p>
+<p><strong>Spelling:</strong> write becomes writing (drop the -e). Run becomes running (double the n).</p>
+
+<h3>Quick comparison</h3>
+<div class="scroll"><table>
+<tr><th>Tense</th><th>Use</th><th>Example</th></tr>
+<tr><td>Present simple</td><td>routine, habit, fact</td><td>She works in a bank.</td></tr>
+<tr><td>Present continuous</td><td>now, temporary</td><td>She is working from home this week.</td></tr>
+</table></div>
+
+<h3>Verbs we do not usually use with -ing</h3>
+<p>Verbs about knowing, liking and wanting (know, like, want, need, believe, understand) are normally used in the present simple, even when you mean "now". Say <em>I know the answer</em>, not <em>I am knowing the answer</em>.</p>
+`,
+    practice: [
+      ['She ___ (work) in a bank.', 'works'],
+      ['Look! The children ___ (play) in the garden.', 'are playing'],
+      ['I ___ (not / like) coffee.', "don't like"],
+      ['___ they ___ (watch) TV at the moment?', 'Are / watching'],
+      ['Water ___ (boil) at 100°C at sea level.', 'boils']
+    ],
+    quiz: [
+      { q: 'Every day, I ___ to school by bus.', o: ['am going', 'go', 'going', 'goes'], c: 1,
+        why: 'مع I بنستخدم الفعل من غير s، وكلمة every day بتدل على روتين.' },
+      { q: 'Listen! The baby ___.', o: ['is sleeping', 'sleeps', 'sleep', 'sleeping'], c: 0,
+        why: 'Listen! علامة إن الحدث بيحصل دلوقتي، فبنستخدم is + verb-ing.' },
+      { q: 'He ___ English very well.', o: ['speaks', 'speak', 'is speaking', 'speaking'], c: 0,
+        why: 'مع he بنضيف s على الفعل في المضارع البسيط.' },
+      { q: '___ you ___ to the gym on Mondays?', o: ['Are / going', 'Do / go', 'Does / go', 'Is / going'], c: 1,
+        why: 'ده سؤال عن عادة، ومع you بنستخدم Do، والفعل يفضل من غير s.' },
+      { q: 'I ___ the answer to this question.', o: ['am knowing', 'know', 'knows', 'am know'], c: 1,
+        why: 'know من الأفعال اللي ما بتتقالش بـ -ing، فبنقول I know.' }
+    ]
+  },
+  {
+    tag: 'قواعد',
+    ar: 'الماضي البسيط',
+    en: 'Past Simple',
+    blurb: 'أحداث خلصت في الماضي، وإزاي نكتب الأفعال الشاذة.',
+    body: `
+<h3>Use</h3>
+<p>Use the past simple for an action that started and finished at a time in the past.</p>
+<ul>
+<li>I visited my grandmother last Friday.</li>
+<li>They went to Alexandria in 2019.</li>
+<li>She wrote a letter two days ago.</li>
+</ul>
+
+<h3>Regular verbs: add -ed</h3>
+<ul>
+<li>walk becomes walked</li>
+<li>play becomes played</li>
+<li>study becomes studied (y changes to i)</li>
+<li>stop becomes stopped (the last consonant doubles)</li>
+</ul>
+
+<h3>Irregular verbs</h3>
+<p>Many common verbs do not add -ed. Learn them one by one.</p>
+<div class="scroll"><table>
+<tr><th>Base</th><th>Past</th><th>Base</th><th>Past</th></tr>
+<tr><td>go</td><td>went</td><td>buy</td><td>bought</td></tr>
+<tr><td>have</td><td>had</td><td>take</td><td>took</td></tr>
+<tr><td>see</td><td>saw</td><td>write</td><td>wrote</td></tr>
+<tr><td>eat</td><td>ate</td><td>lose</td><td>lost</td></tr>
+</table></div>
+
+<h3>Negatives and questions</h3>
+<p>Use <strong>did not (didn't)</strong> or <strong>Did</strong> with the base form of the verb, for all persons.</p>
+<ul>
+<li>We didn't see the doctor last week.</li>
+<li>Did you finish the homework?</li>
+</ul>
+<p>Not: <em>We didn't saw</em> and not <em>Did you finished</em>.</p>
+
+<h3>Signal words</h3>
+<p>yesterday, last week / month / year, ago, in 2010, when I was a child</p>
+`,
+    practice: [
+      ['Yesterday, I ___ (walk) to work.', 'walked'],
+      ['We ___ (not / see) the doctor last week.', "didn't see"],
+      ['___ she ___ (buy) a new car?', 'Did / buy'],
+      ['He ___ (write) a long email yesterday.', 'wrote'],
+      ['They ___ (study) for the test last night.', 'studied']
+    ],
+    quiz: [
+      { q: 'I ___ my keys yesterday.', o: ['losed', 'lost', 'loosed', 'have lost'], c: 1,
+        why: 'lose من الأفعال الشاذة، والماضي بتاعها lost.' },
+      { q: 'She ___ to the cinema last night.', o: ["didn't went", "didn't go", "doesn't go", 'not went'], c: 1,
+        why: "بعد didn't بنستخدم الفعل من غير -ed: didn't go." },
+      { q: '___ you ___ breakfast this morning?', o: ['Did / ate', 'Did / eat', 'Do / eat', 'Were / eat'], c: 1,
+        why: 'سؤال الماضي بنبدأه بـ Did، وبعدها الفعل من غير تغيير: Did you eat?' },
+      { q: 'Mona ___ Luxor two years ago.', o: ['visits', 'visited', 'visiting', 'has visited'], c: 1,
+        why: 'two years ago علامة على الماضي البسيط، والفعل visit بياخد -ed.' },
+      { q: 'When I was young, we ___ in a small village.', o: ['lived', 'live', 'living', 'were live'], c: 0,
+        why: 'الحدث ده خلص في الماضي، فبنستخدم lived.' }
+    ]
+  },
+  {
+    tag: 'قواعد',
+    ar: 'a و an و the',
+    en: 'Articles: a, an, the',
+    blurb: 'إمتى نستخدم a وan وthe، وإمتى ما نستخدمهومش.',
+    body: `
+<h3>a and an</h3>
+<p>Use <strong>a</strong> or <strong>an</strong> with a singular countable noun when you mention it for the first time, or when it is one of many. Use <strong>a</strong> before a consonant sound and <strong>an</strong> before a vowel sound. The sound matters more than the letter.</p>
+<ul>
+<li>a book, a pen, a dog</li>
+<li>an apple, an egg, an umbrella</li>
+<li>a university (it starts with a "y" sound)</li>
+<li>an hour (the h is silent)</li>
+</ul>
+
+<h3>the</h3>
+<p>Use <strong>the</strong> when the speaker and the listener both know which thing is meant, or when there is only one of it.</p>
+<ul>
+<li>Please close the door. (We both know which door.)</li>
+<li>The sun rises in the east.</li>
+<li>The Nile flows through Egypt.</li>
+</ul>
+
+<h3>No article</h3>
+<p>Do not use an article with plural nouns or uncountable nouns when you talk about things in general.</p>
+<ul>
+<li>Dogs are loyal animals.</li>
+<li>I like music.</li>
+<li>Water is important for life.</li>
+</ul>
+`,
+    practice: [
+      ['I bought ___ umbrella yesterday.', 'an'],
+      ['___ sun rises in the east.', 'The'],
+      ['She is ___ engineer.', 'an'],
+      ['Can you pass me ___ salt, please?', 'the (we both know which salt)'],
+      ['___ dogs are loyal animals.', 'no article']
+    ],
+    quiz: [
+      { q: 'She has ___ hour free.', o: ['a', 'an', 'the', '(no article)'], c: 1,
+        why: 'hour بتبدأ بصوت حرف علة لأن الـ h ساكتة، فبنقول an hour.' },
+      { q: "I'd like ___ orange juice, please.", o: ['an', 'a', 'the', '(no article)'], c: 3,
+        why: 'juice ما بتتعدش، وإحنا بنتكلم عنها بشكل عام، فمفيش article.' },
+      { q: '___ Nile flows through Egypt.', o: ['A', 'An', 'The', '(no article)'], c: 2,
+        why: 'نهر معروف باسمه، فبنستخدم the.' },
+      { q: 'He is ___ university student.', o: ['a', 'an', 'the', '(no article)'], c: 0,
+        why: 'university بتتنطق بصوت "y"، فبنقول a.' },
+      { q: 'Please close ___ window.', o: ['a', 'an', 'the', '(no article)'], c: 2,
+        why: 'الشخص اللي بيتكلم والشخص اللي بيسمع عارفين أنهي شباك، فبنستخدم the.' }
+    ]
+  },
+  {
+    tag: 'قراءة',
+    ar: 'القراءة: الفكرة الرئيسية',
+    en: 'Reading: Finding the Main Idea',
+    blurb: 'إزاي تلاقي الفكرة الرئيسية في النص القصير.',
+    body: `
+<h3>Main idea</h3>
+<p>The main idea is the most important point the writer makes. It is often in the first sentence of a paragraph, or in the title.</p>
+
+<h3>Supporting details</h3>
+<p>Details are the facts, examples and reasons that support the main idea.</p>
+
+<h3>How to read a short text</h3>
+<ol>
+<li><strong>Read the title</strong> and the first sentence. What is the topic?</li>
+<li><strong>Skim</strong>: read quickly to find the main idea.</li>
+<li><strong>Scan</strong>: when a question asks for a detail, look for names, numbers and dates.</li>
+<li><strong>Read each question carefully</strong> before you look for the answer.</li>
+<li>You do not need to understand every word. Guess the meaning from the words around it.</li>
+</ol>
+
+<h3>Text for this lesson</h3>
+<div class="passage">Walking is one of the easiest ways to stay healthy. You do not need special equipment, and you can walk almost anywhere. Experts say that adults should walk for about thirty minutes on most days. Walking helps your heart, your mood and your sleep. Even a short walk after a meal can help. If you are not used to exercise, start slowly.</div>
+`,
+    practice: [
+      ['What is the main idea of the text?', 'Walking is one of the easiest ways to stay healthy.'],
+      ['How long should adults walk on most days, according to the text?', 'About thirty minutes.'],
+      ['Do you need special equipment to walk?', 'No. You do not need special equipment.'],
+      ['What should a person do if he or she is not used to exercise?', 'Start slowly.']
+    ],
+    quiz: [
+      { q: 'Which sentence is the main idea?', o: ['You do not need special equipment.', 'Walking is one of the easiest ways to stay healthy.', 'Even a short walk after a meal can help.', 'Start slowly.'], c: 1,
+        why: 'الجملة دي بتلخص النص كله، والباقي تفاصيل بتدعمها.' },
+      { q: 'How long do experts say adults should walk on most days?', o: ['Ten minutes', 'About thirty minutes', 'Two hours', 'All day'], c: 1,
+        why: 'النص بيقول حوالي ثلاثين دقيقة في معظم الأيام.' },
+      { q: 'Which benefit is NOT mentioned in the text?', o: ['Your heart', 'Your mood', 'Your sleep', 'Your money'], c: 3,
+        why: 'النص بيتكلم عن القلب والمزاج والنوم، لكن مش عن الفلوس.' },
+      { q: 'In the text, what does "equipment" mean?', o: ['Food', 'Tools and things you use for an activity', 'A place to live', 'A friend'], c: 1,
+        why: 'equipment يعني الأدوات والحاجات اللي بتستخدمها في نشاط معين.' },
+      { q: 'When should you start slowly?', o: ['Always', 'If you are not used to exercise', 'After every meal', 'On Fridays'], c: 1,
+        why: 'النص بيقول: لو مش متعود على الرياضة، ابدأ ببطء.' }
+    ]
+  },
+  {
+    tag: 'كتابة',
+    ar: 'الكتابة: إيميل قصير',
+    en: 'Writing: A Short Email',
+    blurb: 'إزاي تكتب إيميل صاحب، وإيميل رسمي للمدرس.',
+    body: `
+<h3>Parts of an informal email</h3>
+<ul>
+<li><strong>Greeting:</strong> Hi Sara, or Dear Sara,</li>
+<li><strong>Opening:</strong> How are you? I hope you are well.</li>
+<li><strong>Body:</strong> two or three sentences with your news or the reason you are writing.</li>
+<li><strong>Closing line:</strong> Write back soon. or Let me know.</li>
+<li><strong>Sign-off:</strong> Love, or Best wishes, or Take care,</li>
+</ul>
+
+<h3>Formal letters and emails</h3>
+<p>Use a formal greeting and sign-off when you write to a teacher, a company, or someone you do not know well.</p>
+<ul>
+<li>Dear Mr. Hassan, ... Yours sincerely,</li>
+<li>Dear Sir or Madam, ... Yours faithfully,</li>
+</ul>
+<p><strong>Rule:</strong> if you use the person's name in the greeting, end with <em>Yours sincerely</em>. If you do not know the name, end with <em>Yours faithfully</em>.</p>
+
+<h3>Example</h3>
+<div class="letter">Hi Sara,<br>How are you? I hope you are well.<br>I am writing to tell you about my weekend. On Saturday, I went to the beach with my family. We swam and had lunch by the sea. It was great!<br>Write back soon and tell me about your holiday.<br>Love,<br>Omar</div>
+`,
+    practice: [
+      ['Which sign-off goes with "Dear Mr. Hassan,"?', 'Yours sincerely,'],
+      ['Which sign-off goes with "Dear Sir or Madam,"?', 'Yours faithfully,'],
+      ['Correct this sentence: "I am write this email to ask about the exam."', '"I am writing this email to ask about the exam."'],
+      ['Rewrite this politely: "Send me the file."', 'For example: "Could you send me the file, please?"'],
+      ['Write one closing line for an informal email to a friend.', 'For example: "Write back soon!" or "Let me know."']
+    ],
+    quiz: [
+      { q: 'Which greeting is best for a message to a close friend?', o: ['Dear Sir or Madam,', 'Hi Mona,', 'To whom it may concern,', 'Respected Madam,'], c: 1,
+        why: 'مع صاحبك بنستخدم تحية غير رسمية بالاسم الأول: Hi Mona.' },
+      { q: 'Which sign-off is correct for a letter that begins "Dear Mr. Ali,"?', o: ['Yours faithfully,', 'Yours sincerely,', 'Love,', 'See you later,'], c: 1,
+        why: 'لما تعرف اسم الشخص وتكتب Dear Mr. Ali، بتقفل بـ Yours sincerely.' },
+      { q: 'Which opening line is best for a formal email asking for information?', o: ["Hey, what's up?", 'I am writing to ask about the course fees.', 'Give me the information.', 'Hi again!'], c: 1,
+        why: 'في الإيميل الرسمي بنبدأ بجملة واضحة ومؤدبة زي: I am writing to ask about...' },
+      { q: 'Which sentence is correct?', o: ['I am write to you.', 'I writing to you.', 'I am writing to you.', 'I am wrote to you.'], c: 2,
+        why: 'بعد am بنحط الفعل بـ -ing: I am writing.' },
+      { q: 'Which request is the most formal?', o: ['Can you send me the file?', 'Send me the file.', 'Gimme the file!', 'Would you mind sending me the file?'], c: 3,
+        why: 'Would you mind sending... أكثر أدب ورسمية من الباقي.' }
+    ]
+  }
+];
+
+var EXAMS = [
+  {
+    ar: 'ورقة 1: القواعد والمفردات',
+    sub: '8 أسئلة · قواعد ومفردات',
+    sections: [
+      { h: 'Part A: Choose the correct answer.', items: [
+        { q: 'My father ___ to work by car every day.', opts: ['go', 'goes', 'going', 'is going'], a: 'b) goes' },
+        { q: 'Yesterday, we ___ dinner at eight o\'clock.', opts: ['have', 'had', 'having', 'has'], a: 'b) had' },
+        { q: 'There is ___ apple on the table.', opts: ['a', 'an', 'the', '(no article)'], a: 'b) an' },
+        { q: 'She is interested ___ history.', opts: ['at', 'in', 'on', 'for'], a: 'b) in' },
+        { q: 'Choose the opposite of "expensive".', opts: ['cheap', 'big', 'old', 'heavy'], a: 'a) cheap' },
+        { q: 'He ___ his homework yet.', opts: ["didn't finish", "hasn't finished", "doesn't finish", "isn't finishing"], a: 'b) hasn\'t finished' },
+        { q: 'If it rains tomorrow, we ___ at home.', opts: ['will stay', 'stay', 'stayed', 'are staying'], a: 'a) will stay' }
+      ] },
+      { h: 'Part B: Write the correct form.', items: [
+        { q: 'Karim ___ (not / like) fish.', a: "doesn't like" }
+      ] }
+    ]
+  },
+  {
+    ar: 'ورقة 2: القراءة',
+    sub: '5 أسئلة · قراءة',
+    sections: [
+      { h: 'Read the text and answer the questions.',
+        passage: 'Every Friday, Mr. Nabil goes to the market in his village. He buys fresh vegetables, eggs and bread. The market is busy in the morning, so he goes early. Last Friday, he met his old school friend, Hany, and they had tea together. Mr. Nabil says the market is the best place to talk to people.',
+        items: [
+          { q: 'When does Mr. Nabil go to the market?', a: 'Every Friday.' },
+          { q: 'Why does he go early?', a: 'Because the market is busy in the morning.' },
+          { q: 'Who did he meet last Friday?', a: 'His old school friend, Hany.' },
+          { q: 'What does he buy?', a: 'Fresh vegetables, eggs and bread.' },
+          { q: 'True or false: The market is quiet in the morning.', a: 'False. The text says the market is busy in the morning.' }
+        ] }
+    ]
+  },
+  {
+    ar: 'ورقة 3: تصحيح الأخطاء والكتابة',
+    sub: '3 أسئلة + كتابة إيميل',
+    sections: [
+      { h: 'Part A: Correct the mistake in each sentence.', items: [
+        { q: 'She don\'t like coffee.', a: 'She doesn\'t like coffee.' },
+        { q: 'I have seen this film last year.', a: 'I saw this film last year. (A finished time such as "last year" needs the past simple.)' },
+        { q: 'There are many informations in the book.', a: 'There is a lot of information in the book. ("Information" has no plural.)' }
+      ] },
+      { h: 'Part B: Write an email.', items: [
+        { q: 'Write an email (50 to 70 words) to your teacher, Mr. Hassan. Ask for the notes from a lesson you missed because you were sick.',
+          a: 'Dear Mr. Hassan,<br>I hope you are well. I was absent from yesterday\'s English lesson because I was sick. Could you please send me the notes and the homework? I would also like to know if there is a test next week. Thank you very much for your help.<br>Yours sincerely,<br>[Your name]' }
+      ] }
+    ]
+  }
+];
+
+var S = { view: 'home', lesson: 0, tab: 'explain', paper: 0, qi: 0, score: 0, picked: -1, done: false };
+var app = document.getElementById('app');
+var LETTERS = ['a', 'b', 'c', 'd'];
+
+function resetQuiz() { S.qi = 0; S.score = 0; S.picked = -1; S.done = false; }
+
+function homeView() {
+  var steps = [
+    'اختار الدرس اللي عايز تذاكره من قائمة الدروس تحت.',
+    'اقرا الشرح وركز في الأمثلة قبل ما تكمل.',
+    'حل تمارين التدريب في دماغك أو على ورقة، وبعدين اضغط «اعرض الإجابة» عشان تتأكد.',
+    'اعمل الاختبار القصير: كل سؤال ليه إجابة صح واحدة، وهتعرف على طول إذا كنت صح ولا غلط، وفي الآخر هتشوف درجتك.',
+    'لما تخلص الدروس، جرب نماذج الامتحانات. جاوب الأول على ورقتك، وبعدين شوف الحل.'
+  ];
+  var h = '<section class="hero"><div class="wrap">'
+    + '<p class="eyebrow">English · Mr. Ahmed Abdelgalil</p>'
+    + '<h1>مذاكرة الإنجليزي مع الأستاذ أحمد عبدالجليل</h1>'
+    + '<p>شرح مبسط للقواعد والمهارات، وأسئلة تدريب، واختبارات قصيرة، ونماذج امتحانات تدريبية. كل حاجة في مكان واحد.</p>'
+    + '</div></section>';
+  h += '<main class="wrap">';
+  h += '<section class="block"><h2>إزاي تستخدم الموقع؟</h2><ol class="steps">';
+  steps.forEach(function (s, i) {
+    h += '<li><span class="n">' + (i + 1) + '</span><span>' + s + '</span></li>';
+  });
+  h += '</ol></section>';
+  h += '<section class="block"><h2>الدروس</h2><p class="muted">5 دروس: 3 في القواعد، ودرس في القراءة، ودرس في الكتابة.</p><div class="list">';
+  LESSONS.forEach(function (L, i) {
+    h += '<button class="row" data-act="lesson" data-v="' + i + '">'
+      + '<span class="num">' + (i + 1) + '</span>'
+      + '<span><span class="tag">' + L.tag + '</span>'
+      + '<span class="rh">' + L.ar + '</span>'
+      + '<span class="rs">' + L.en + '</span>'
+      + '<span class="rb">' + L.blurb + '</span></span></button>';
+  });
+  h += '</div></section>';
+  h += '<section class="block"><h2>نماذج الامتحانات</h2><p class="muted">3 نماذج تدريبية: ورقة قواعد، وورقة قراءة، وورقة تصحيح وكتابة إيميل.</p>'
+    + '<div class="list"><button class="row" data-act="exams"><span class="num">&#8592;</span><span><span class="rh">افتح نماذج الامتحانات</span><span class="rb">جاوب الأول، وبعدين اعرض الحل.</span></span></button></div></section>';
+  h += '<div class="note"><strong>ملحوظة:</strong> نتيجة الاختبارات مش بتتسجل. لو عملت ريفرش للصفحة أو قفلتها، هتبدأ من الأول.</div>';
+  h += '</main>';
+  return h;
+}
+
+function quizHTML(L) {
+  var Q = L.quiz, total = Q.length;
+  if (S.done) {
+    var msg = S.score === total ? 'ممتاز! الدرس ده واضح معاك.'
+      : S.score >= Math.ceil(total * 0.6) ? 'كويس جدًا. راجع الأسئلة اللي غلطت فيها وجرب تاني.'
+      : 'راجع الشرح تاني، وبعدين جرب الاختبار من الأول.';
+    return '<div class="quiz result"><p class="muted">نتيجتك</p>'
+      + '<p class="score">' + S.score + ' <span class="of">من ' + total + '</span></p>'
+      + '<p class="msg">' + msg + '</p>'
+      + '<div class="actions"><button class="btn" data-act="retry">أعد الاختبار</button>'
+      + '<button class="btn ghost" data-act="tab" data-v="explain">ارجع للشرح</button></div></div>';
+  }
+  var q = Q[S.qi], picked = S.picked, h = '';
+  h += '<div class="quiz">';
+  h += '<p class="muted">سؤال ' + (S.qi + 1) + ' من ' + total + '</p>';
+  h += '<div class="progress" aria-hidden="true"><span style="width:' + Math.round(S.qi / total * 100) + '%"></span></div>';
+  h += '<p class="q">' + q.q + '</p>';
+  h += '<div class="opts">';
+  q.o.forEach(function (t, i) {
+    var cls = 'opt';
+    if (picked >= 0) {
+      if (i === q.c) cls += ' right';
+      else if (i === picked) cls += ' wrong';
+    }
+    h += '<button class="' + cls + '" data-act="pick" data-v="' + i + '"' + (picked >= 0 ? ' disabled' : '') + '>'
+      + '<span class="l">' + LETTERS[i] + '</span><span>' + t + '</span></button>';
+  });
+  h += '</div>';
+  if (picked >= 0) {
+    var ok = picked === q.c;
+    h += '<div id="fb" class="fb ' + (ok ? 'good' : 'bad') + '"><strong>' + (ok ? 'إجابة صح' : 'إجابة غلط') + '</strong>';
+    if (!ok) h += ' <span>الإجابة الصح: <span class="en">' + LETTERS[q.c] + ') ' + q.o[q.c] + '</span></span>';
+    h += '<p class="why">' + q.why + '</p></div>';
+    h += '<div class="actions"><button class="btn" data-act="next">' + (S.qi === total - 1 ? 'شوف النتيجة' : 'السؤال اللي بعده') + '</button></div>';
+  }
+  h += '</div>';
+  return h;
+}
+
+function lessonView() {
+  var L = LESSONS[S.lesson], n = S.lesson + 1;
+  var h = '<main class="wrap">';
+  h += '<button class="back" data-act="home">رجوع للدروس</button>';
+  h += '<header class="pagehead"><p class="eyebrow muted">الدرس ' + n + ' من ' + LESSONS.length + ' · ' + L.tag + '</p>'
+    + '<h1>' + L.ar + '</h1><span class="rs">' + L.en + '</span></header>';
+  var tabs = [['explain', 'الشرح'], ['practice', 'أسئلة تدريب'], ['quiz', 'اختبار قصير']];
+  h += '<div class="tabs" role="tablist">';
+  tabs.forEach(function (t) {
+    h += '<button role="tab" aria-selected="' + (S.tab === t[0]) + '" data-act="tab" data-v="' + t[0] + '">' + t[1] + '</button>';
+  });
+  h += '</div>';
+  if (S.tab === 'explain') {
+    h += '<div class="en">' + L.body + '</div>';
+  } else if (S.tab === 'practice') {
+    h += '<h2>أسئلة تدريب</h2><p class="muted">حاول تجاوب على كل سؤال الأول، وبعدين اضغط «اعرض الإجابة» تقارن.</p>';
+    h += '<ol class="qs">';
+    L.practice.forEach(function (p) {
+      h += '<li><p class="qtext">' + p[0] + '</p>'
+        + '<details class="reveal"><summary><span class="s-open">اعرض الإجابة</span><span class="s-close">خبي الإجابة</span></summary>'
+        + '<div class="ans">' + p[1] + '</div></details></li>';
+    });
+    h += '</ol>';
+  } else {
+    h += '<h2>اختبار قصير</h2><p class="muted">الاختبار ده ' + L.quiz.length + ' أسئلة. اختار إجابة واحدة لكل سؤال، وهتشوف على طول إذا كانت صح ولا غلط.</p>';
+    h += quizHTML(L);
+  }
+  var nextIdx = S.lesson + 1;
+  h += '<div class="nextrow actions">';
+  if (nextIdx < LESSONS.length) h += '<button class="btn ghost" data-act="lesson" data-v="' + nextIdx + '">الدرس اللي بعده</button>';
+  else h += '<button class="btn ghost" data-act="home">رجوع للدروس</button>';
+  h += '</div>';
+  h += '</main>';
+  return h;
+}
+
+function examsView() {
+  var h = '<main class="wrap">';
+  h += '<header class="pagehead"><p class="eyebrow muted">نماذج امتحانات</p><h1>نماذج الامتحانات التدريبية</h1></header>';
+  h += '<div class="note"><strong>ملحوظة:</strong> دي نماذج تدريب للمذاكرة بس، مش امتحانات رسمية ومش تابعة لأي جهة امتحانات. جاوب الأول على ورقتك، وبعدين اضغط «اعرض الإجابة» تقارن بالحل.</div>';
+  h += '<div class="list" style="margin-top:1.5rem">';
+  EXAMS.forEach(function (P, i) {
+    h += '<button class="row" data-act="paper" data-v="' + i + '"><span class="num">' + (i + 1) + '</span>'
+      + '<span><span class="rh">' + P.ar + '</span><span class="rb">' + P.sub + '</span></span></button>';
+  });
+  h += '</div></main>';
+  return h;
+}
+
+function paperView() {
+  var P = EXAMS[S.paper];
+  var h = '<main class="wrap">';
+  h += '<button class="back" data-act="exams">رجوع لنماذج الامتحانات</button>';
+  h += '<header class="pagehead"><p class="eyebrow muted">' + P.sub + '</p><h1>' + P.ar + '</h1>'
+    + '<p class="muted" style="margin-top:.5rem">نموذج تدريب للمذاكرة، مش امتحان رسمي.</p></header>';
+  P.sections.forEach(function (s) {
+    h += '<section class="block"><h2 class="en" style="font-family:var(--font-en);direction:ltr;text-align:left">' + s.h + '</h2>';
+    if (s.passage) h += '<div class="en passage">' + s.passage + '</div>';
+    h += '<ol class="qs">';
+    s.items.forEach(function (it) {
+      h += '<li><p class="qtext">' + it.q + '</p>';
+      if (it.opts) {
+        h += '<ul class="choices">';
+        it.opts.forEach(function (o, i) { h += '<li>' + LETTERS[i] + ') ' + o + '</li>'; });
+        h += '</ul>';
+      }
+      h += '<details class="reveal"><summary><span class="s-open">اعرض الإجابة</span><span class="s-close">خبي الإجابة</span></summary>'
+        + '<div class="ans">' + it.a + '</div></details></li>';
+    });
+    h += '</ol></section>';
+  });
+  h += '</main>';
+  return h;
+}
+
+function render() {
+  var html;
+  if (S.view === 'home') html = homeView();
+  else if (S.view === 'lesson') html = lessonView();
+  else if (S.view === 'exams') html = examsView();
+  else html = paperView();
+  app.innerHTML = html;
+  var homeBtn = document.getElementById('nav-home'), examBtn = document.getElementById('nav-exams');
+  homeBtn.setAttribute('aria-current', (S.view === 'home' || S.view === 'lesson') ? 'page' : 'false');
+  examBtn.setAttribute('aria-current', (S.view === 'exams' || S.view === 'paper') ? 'page' : 'false');
+}
+
+function go(view) {
+  S.view = view;
+  render();
+  window.scrollTo(0, 0);
+}
+
+document.addEventListener('click', function (e) {
+  var b = e.target.closest('[data-act]');
+  if (!b) return;
+  var act = b.getAttribute('data-act'), v = b.getAttribute('data-v');
+  if (act === 'home') { go('home'); return; }
+  if (act === 'exams') { go('exams'); return; }
+  if (act === 'lesson') { S.lesson = +v; S.tab = 'explain'; resetQuiz(); go('lesson'); return; }
+  if (act === 'paper') { S.paper = +v; go('paper'); return; }
+  if (act === 'tab') { S.tab = v; render(); window.scrollTo(0, 0); return; }
+  if (act === 'pick') {
+    if (S.picked >= 0) return;
+    var q = LESSONS[S.lesson].quiz[S.qi];
+    S.picked = +v;
+    if (S.picked === q.c) S.score++;
+    render();
+    var fb = document.getElementById('fb');
+    if (fb && fb.scrollIntoView) fb.scrollIntoView({ block: 'nearest' });
+    return;
+  }
+  if (act === 'next') {
+    S.qi++; S.picked = -1;
+    if (S.qi >= LESSONS[S.lesson].quiz.length) S.done = true;
+    render();
+    window.scrollTo(0, 0);
+    return;
+  }
+  if (act === 'retry') { resetQuiz(); render(); window.scrollTo(0, 0); return; }
+});
+
+render();
+</script>
+</body>
+</html>
