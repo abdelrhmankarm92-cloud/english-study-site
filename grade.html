@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#681b35">
+  <title>الصف الدراسي | Mr Ahmed English</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<header class="header">
+  <div class="container nav">
+    <a href="index.html" class="logo">
+      <span class="logo-icon">A</span>
+      <span>MR AHMED <b>ENGLISH</b></span>
+    </a>
+    <a href="index.html" class="nav-button">الرئيسية</a>
+  </div>
+</header>
+
+<main class="grade-page">
+
+  <section class="grade-hero">
+    <div class="container">
+      <a href="index.html#grades" class="back-link">← العودة إلى الصفوف</a>
+
+      <span class="section-tag">MR AHMED ENGLISH</span>
+      <h1 id="gradeTitle">الصف الدراسي</h1>
+      <p>ابدأ رحلتك في تعلم اللغة الإنجليزية خطوة بخطوة.</p>
+
+      <div class="grade-label">منصة تعليمية مجانية</div>
+    </div>
+  </section>
+
+  <section class="container grade-content">
+
+    <div class="section-heading">
+      <span class="section-tag">YOUR STUDY MATERIAL</span>
+      <h2>محتوى الصف الدراسي</h2>
+      <p>كل ما تحتاجه للمذاكرة والتفوق.</p>
+    </div>
+
+    <div class="study-grid">
+
+      <article class="study-card">
+        <div class="study-icon">🎥</div>
+        <h3>فيديوهات الشرح</h3>
+        <p>شاهد دروس اللغة الإنجليزية وتعلم مع مستر أحمد.</p>
+        <button class="study-btn" onclick="showSection('videos')">عرض الفيديوهات ←</button>
+      </article>
+
+      <article class="study-card">
+        <div class="study-icon">📚</div>
+        <h3>الدروس التعليمية</h3>
+        <p>تعلم قواعد اللغة والمفردات بطريقة منظمة.</p>
+        <button class="study-btn" onclick="showSection('lessons')">عرض الدروس ←</button>
+      </article>
+
+      <article class="study-card">
+        <div class="study-icon">📄</div>
+        <h3>المذكرات والملخصات</h3>
+        <p>ملفات ومذكرات لمساعدتك في المراجعة.</p>
+        <button class="study-btn" onclick="showSection('books')">عرض المذكرات ←</button>
+      </article>
+
+      <article class="study-card">
+        <div class="study-icon">✍️</div>
+        <h3>الامتحانات والتدريبات</h3>
+        <p>تدرب على الأسئلة واختبر معلوماتك.</p>
+        <button class="study-btn" onclick="showSection('exams')">ابدأ التدريب ←</button>
+      </article>
+
+    </div>
+
+    <section class="content-panel" id="contentPanel">
+      <div class="panel-empty">
+        <div>🎓</div>
+        <h2>أهلاً بك في فصلك الدراسي</h2>
+        <p>اختر أحد الأقسام بالأعلى لعرض المحتوى التعليمي.</p>
+      </div>
+    </section>
+
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="container footer-content">
+    <div>
+      <h3>MR AHMED ENGLISH</h3>
+      <p>Learn Today. Lead Tomorrow.</p>
+    </div>
+    <p>جميع الحقوق محفوظة © <span id="year"></span></p>
+  </div>
+</footer>
+
+<script src="grade.js"></script>
+</body>
+</html>
